@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeanPath — Your Weight Loss Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–cream: #F9F4EE;
+–warm-white: #FDFAF6;
+–clay: #C4704A;
+–clay-light: #E8937A;
+–forest: #2D4A3E;
+–forest-light: #3D6B5A;
+–sand: #D4B896;
+–dark: #1A1A18;
+–text: #3A3A35;
+–muted: #8A8A82;
+–border: #E0D8CE;
+–success: #4A8B6A;
+–warning: #C4704A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cream);
+color: var(–text);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* HERO SECTION */
+.hero {
+background: #2D4A3E !important;
+background-color: #2D4A3E !important;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+top: 0; left: 0; right: 0; bottom: 0;
+background: radial-gradient(ellipse at 80% 20%, rgba(196,112,74,0.3) 0%, transparent 60%),
+radial-gradient(ellipse at 10% 80%, rgba(212,184,150,0.2) 0%, transparent 50%);
+pointer-events: none;
+z-index: 1;
+}
+
+.hero-texture {
+position: absolute;
+inset: 0;
+top: 0; left: 0; right: 0; bottom: 0;
+background-image: url(“data:image/svg+xml,%3Csvg width=‘60’ height=‘60’ viewBox=‘0 0 60 60’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cg fill=‘none’ fill-rule=‘evenodd’%3E%3Cg fill=’%23ffffff’ fill-opacity=‘0.04’%3E%3Ccircle cx=‘30’ cy=‘30’ r=‘2’/%3E%3C/g%3E%3C/g%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 1;
+}
+
+nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1.5rem 3rem;
+position: relative;
+z-index: 10;
+}
+
+.logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem;
+font-weight: 900;
+color: #F9F4EE;
+letter-spacing: -0.02em;
+}
+
+.logo span { color: #E8937A; }
+
+.nav-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+}
+
+.nav-links a {
+color: rgba(249,244,238,0.7);
+text-decoration: none;
+font-size: 0.9rem;
+font-weight: 400;
+letter-spacing: 0.02em;
+transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(–cream); }
+
+.hero-content {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 4rem 2rem;
+position: relative;
+z-index: 5;
+}
+
+.hero-badge {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+background: rgba(196,112,74,0.2);
+border: 1px solid rgba(196,112,74,0.4);
+color: var(–clay-light);
+padding: 0.4rem 1rem;
+border-radius: 100px;
+font-size: 0.8rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: 2rem;
+animation: fadeUp 0.6s ease both;
+}
+
+h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(3rem, 8vw, 6rem);
+font-weight: 900;
+color: var(–cream);
+line-height: 1.0;
+letter-spacing: -0.03em;
+margin-bottom: 1.5rem;
+animation: fadeUp 0.6s ease 0.1s both;
+}
+
+h1 em {
+font-style: italic;
+color: var(–clay-light);
+}
+
+.hero-sub {
+font-size: 1.1rem;
+color: rgba(249,244,238,0.65);
+max-width: 500px;
+line-height: 1.7;
+font-weight: 300;
+margin-bottom: 3rem;
+animation: fadeUp 0.6s ease 0.2s both;
+}
+
+.cta-group {
+display: flex;
+gap: 1rem;
+animation: fadeUp 0.6s ease 0.3s both;
+}
+
+.btn-primary {
+background: var(–clay);
+color: white;
+border: none;
+padding: 0.9rem 2.2rem;
+border-radius: 4px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.95rem;
+font-weight: 500;
+cursor: pointer;
+transition: background 0.2s, transform 0.15s;
+text-decoration: none;
+}
+
+.btn-primary:hover {
+background: var(–clay-light);
+transform: translateY(-1px);
+}
+
+.btn-outline {
+background: transparent;
+color: var(–cream);
+border: 1px solid rgba(249,244,238,0.3);
+padding: 0.9rem 2.2rem;
+border-radius: 4px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.95rem;
+font-weight: 400;
+cursor: pointer;
+transition: border-color 0.2s, transform 0.15s;
+text-decoration: none;
+}
+
+.btn-outline:hover {
+border-color: rgba(249,244,238,0.6);
+transform: translateY(-1px);
+}
+
+.hero-stats {
+display: flex;
+gap: 4rem;
+margin-top: 4rem;
+padding-top: 3rem;
+border-top: 1px solid rgba(249,244,238,0.1);
+animation: fadeUp 0.6s ease 0.4s both;
+}
+
+.stat-item { text-align: center; }
+
+.stat-number {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.2rem;
+font-weight: 700;
+color: var(–clay-light);
+line-height: 1;
+margin-bottom: 0.3rem;
+}
+
+.stat-label {
+font-size: 0.78rem;
+color: rgba(249,244,238,0.5);
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+
+/* CALCULATOR SECTION */
+.section {
+padding: 6rem 2rem;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.section-label {
+font-size: 0.75rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–clay);
+font-weight: 500;
+margin-bottom: 0.8rem;
+}
+
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 4vw, 3rem);
+font-weight: 700;
+color: var(–dark);
+letter-spacing: -0.02em;
+line-height: 1.15;
+margin-bottom: 1rem;
+}
+
+.section-sub {
+color: var(–muted);
+font-weight: 300;
+font-size: 1rem;
+max-width: 520px;
+line-height: 1.7;
+margin-bottom: 3rem;
+}
+
+/* CALCULATOR */
+.calc-wrapper {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+background: var(–border);
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+}
+
+.calc-form {
+background: white;
+padding: 3rem;
+}
+
+.calc-results {
+background: var(–forest);
+padding: 3rem;
+position: relative;
+overflow: hidden;
+}
+
+.calc-results::before {
+content: ‘’;
+position: absolute;
+top: -50%;
+right: -30%;
+width: 400px;
+height: 400px;
+background: radial-gradient(circle, rgba(196,112,74,0.2) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+
+.form-label {
+display: block;
+font-size: 0.8rem;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: var(–text);
+margin-bottom: 0.5rem;
+text-transform: uppercase;
+}
+
+.form-input, .form-select {
+width: 100%;
+padding: 0.75rem 1rem;
+border: 1.5px solid var(–border);
+border-radius: 6px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.95rem;
+color: var(–dark);
+background: var(–warm-white);
+transition: border-color 0.2s;
+appearance: none;
+}
+
+.form-input:focus, .form-select:focus {
+outline: none;
+border-color: var(–clay);
+background: white;
+}
+
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem;
+}
+
+.calc-btn {
+width: 100%;
+background: var(–clay);
+color: white;
+border: none;
+padding: 1rem;
+border-radius: 6px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 1rem;
+font-weight: 500;
+cursor: pointer;
+transition: background 0.2s, transform 0.15s;
+margin-top: 0.5rem;
+}
+
+.calc-btn:hover {
+background: var(–clay-light);
+transform: translateY(-1px);
+}
+
+/* RESULTS */
+.results-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.3rem;
+color: var(–cream);
+margin-bottom: 2rem;
+font-weight: 700;
+}
+
+.result-card {
+background: rgba(255,255,255,0.07);
+border: 1px solid rgba(255,255,255,0.1);
+border-radius: 8px;
+padding: 1.2rem 1.4rem;
+margin-bottom: 1rem;
+}
+
+.result-label {
+font-size: 0.72rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: rgba(249,244,238,0.5);
+margin-bottom: 0.3rem;
+}
+
+.result-value {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.8rem;
+font-weight: 700;
+color: var(–cream);
+line-height: 1;
+}
+
+.result-value span {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.85rem;
+font-weight: 400;
+color: rgba(249,244,238,0.6);
+margin-left: 0.3rem;
+}
+
+.result-note {
+font-size: 0.78rem;
+color: rgba(249,244,238,0.45);
+margin-top: 0.3rem;
+}
+
+.result-highlight { border-color: rgba(196,112,74,0.4); background: rgba(196,112,74,0.1); }
+
+.timeline-bar {
+background: rgba(255,255,255,0.08);
+border-radius: 100px;
+height: 6px;
+margin-top: 0.5rem;
+overflow: hidden;
+}
+
+.timeline-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–clay), var(–clay-light));
+border-radius: 100px;
+transition: width 0.8s ease;
+width: 0%;
+}
+
+.placeholder-text {
+color: rgba(249,244,238,0.3);
+font-size: 0.9rem;
+font-weight: 300;
+text-align: center;
+padding: 3rem 1rem;
+line-height: 1.7;
+}
+
+.placeholder-icon {
+font-size: 2.5rem;
+margin-bottom: 1rem;
+display: block;
+opacity: 0.4;
+}
+
+/* STRATEGIES SECTION */
+.strategies-section {
+background: var(–warm-white);
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+padding: 6rem 2rem;
+}
+
+.strategies-inner {
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.strategy-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+margin-top: 3rem;
+}
+
+.strategy-card {
+background: white;
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 2rem;
+transition: transform 0.2s, box-shadow 0.2s;
+position: relative;
+overflow: hidden;
+}
+
+.strategy-card::after {
+content: ‘’;
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+height: 3px;
+background: linear-gradient(90deg, var(–clay), var(–clay-light));
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.3s ease;
+}
+
+.strategy-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+.strategy-card:hover::after { transform: scaleX(1); }
+
+.strategy-icon {
+width: 44px;
+height: 44px;
+background: var(–cream);
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.3rem;
+margin-bottom: 1.2rem;
+}
+
+.strategy-card h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.15rem;
+font-weight: 700;
+color: var(–dark);
+margin-bottom: 0.6rem;
+letter-spacing: -0.01em;
+}
+
+.strategy-card p {
+font-size: 0.88rem;
+color: var(–muted);
+line-height: 1.65;
+font-weight: 300;
+}
+
+/* TRACKER SECTION */
+.tracker-section {
+padding: 6rem 2rem;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.tracker-grid {
+display: grid;
+grid-template-columns: 1fr 1.2fr;
+gap: 2rem;
+margin-top: 3rem;
+}
+
+.tracker-card {
+background: white;
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 2.5rem;
+}
+
+.tracker-card h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.3rem;
+color: var(–dark);
+margin-bottom: 1.5rem;
+}
+
+.log-entry {
+display: grid;
+grid-template-columns: 1fr 1fr auto;
+gap: 0.75rem;
+align-items: end;
+margin-bottom: 1rem;
+}
+
+.log-btn {
+background: var(–forest);
+color: white;
+border: none;
+padding: 0.75rem 1.2rem;
+border-radius: 6px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.85rem;
+font-weight: 500;
+cursor: pointer;
+transition: background 0.2s;
+white-space: nowrap;
+}
+
+.log-btn:hover { background: var(–forest-light); }
+
+.log-list {
+margin-top: 1.5rem;
+border-top: 1px solid var(–border);
+padding-top: 1.5rem;
+max-height: 260px;
+overflow-y: auto;
+}
+
+.log-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0.65rem 0;
+border-bottom: 1px solid var(–border);
+font-size: 0.88rem;
+animation: fadeIn 0.3s ease;
+}
+
+.log-item:last-child { border-bottom: none; }
+
+.log-date { color: var(–muted); font-size: 0.78rem; }
+.log-weight-val { font-weight: 500; color: var(–dark); }
+
+.log-change {
+font-size: 0.78rem;
+font-weight: 500;
+padding: 0.2rem 0.5rem;
+border-radius: 100px;
+}
+
+.log-change.negative { background: #e8f5ee; color: var(–success); }
+.log-change.positive { background: #fdf0ea; color: var(–warning); }
+.log-change.neutral { background: var(–cream); color: var(–muted); }
+
+/* PROGRESS VISUAL */
+.progress-display {
+background: var(–forest);
+border-radius: 12px;
+padding: 2.5rem;
+color: var(–cream);
+position: relative;
+overflow: hidden;
+}
+
+.progress-display::before {
+content: ‘’;
+position: absolute;
+top: -40%;
+left: -20%;
+width: 300px;
+height: 300px;
+background: radial-gradient(circle, rgba(196,112,74,0.2) 0%, transparent 60%);
+pointer-events: none;
+}
+
+.progress-display h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.3rem;
+margin-bottom: 2rem;
+position: relative;
+z-index: 2;
+}
+
+.big-number {
+font-family: ‘Playfair Display’, serif;
+font-size: 4.5rem;
+font-weight: 900;
+color: var(–clay-light);
+line-height: 1;
+margin-bottom: 0.3rem;
+position: relative;
+z-index: 2;
+}
+
+.big-label {
+font-size: 0.78rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: rgba(249,244,238,0.5);
+margin-bottom: 2rem;
+position: relative;
+z-index: 2;
+}
+
+.progress-bars { position: relative; z-index: 2; }
+
+.prog-row {
+display: flex;
+justify-content: space-between;
+font-size: 0.78rem;
+color: rgba(249,244,238,0.6);
+margin-bottom: 0.4rem;
+}
+
+.prog-bar {
+background: rgba(255,255,255,0.1);
+border-radius: 100px;
+height: 8px;
+overflow: hidden;
+margin-bottom: 1.2rem;
+}
+
+.prog-fill {
+height: 100%;
+border-radius: 100px;
+background: linear-gradient(90deg, var(–clay), var(–clay-light));
+transition: width 0.8s ease;
+}
+
+.empty-state {
+text-align: center;
+padding: 2rem;
+color: rgba(249,244,238,0.4);
+font-size: 0.88rem;
+line-height: 1.7;
+position: relative;
+z-index: 2;
+}
+
+/* WARNING BOX */
+.warning-box {
+background: #fdf8f5;
+border: 1px solid #e8c9b4;
+border-left: 4px solid var(–clay);
+border-radius: 8px;
+padding: 1.2rem 1.5rem;
+margin-top: 2rem;
+font-size: 0.85rem;
+color: var(–text);
+line-height: 1.6;
+}
+
+.warning-box strong { color: var(–clay); }
+
+/* FOOTER */
+footer {
+background: var(–dark);
+color: rgba(249,244,238,0.4);
+text-align: center;
+padding: 2.5rem;
+font-size: 0.82rem;
+line-height: 1.7;
+}
+
+footer .footer-logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.4rem;
+color: var(–cream);
+margin-bottom: 0.8rem;
+}
+
+footer .footer-logo span { color: var(–clay-light); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateX(-8px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in {
+opacity: 0;
+transform: translateY(16px);
+transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade-in.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+nav { padding: 1.2rem 1.5rem; }
+.nav-links { display: none; }
+.hero-stats { gap: 2rem; flex-wrap: wrap; justify-content: center; }
+.calc-wrapper { grid-template-columns: 1fr; }
+.strategy-grid { grid-template-columns: 1fr; }
+.tracker-grid { grid-template-columns: 1fr; }
+.form-row { grid-template-columns: 1fr; }
+.section { padding: 4rem 1.5rem; }
+.strategies-section { padding: 4rem 1.5rem; }
+}
+
+/* Scrollbar */
+.log-list::-webkit-scrollbar { width: 4px; }
+.log-list::-webkit-scrollbar-track { background: transparent; }
+.log-list::-webkit-scrollbar-thumb { background: var(–border); border-radius: 2px; }
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-texture"></div>
+  <nav>
+    <div class="logo">Lean<span>Path</span></div>
+    <ul class="nav-links">
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#strategies">Strategies</a></li>
+      <li><a href="#tracker">Tracker</a></li>
+    </ul>
+    <a href="#calculator" class="btn-primary" style="font-size:0.85rem; padding: 0.6rem 1.4rem;">Start Now</a>
+  </nav>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Science-backed weight loss</div>
+    <h1>Lose 20 lbs.<br><em>The right way.</em></h1>
+    <p class="hero-sub">A personalized roadmap built on calorie science, smart training, and sustainable habits — not crash diets.</p>
+    <div class="cta-group">
+      <a href="#calculator" class="btn-primary">Calculate my plan</a>
+      <a href="#strategies" class="btn-outline">How it works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">1–2</div>
+        <div class="stat-label">lbs / week<br>safe pace</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">750</div>
+        <div class="stat-label">cal deficit<br>daily target</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10wk</div>
+        <div class="stat-label">avg timeline<br>20 lbs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR SECTION -->
+
+<section id="calculator">
+  <div class="section fade-in">
+    <div class="section-label">Step 01 — Your Numbers</div>
+    <h2 class="section-title">Find your<br>daily calorie target</h2>
+    <p class="section-sub">Enter your details to calculate your TDEE and get a personalized deficit plan for losing 20 pounds.</p>
+
+```
+<div class="calc-wrapper">
+  <div class="calc-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Age</label>
+        <input type="number" id="age" class="form-input" placeholder="25" min="16" max="100">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Sex</label>
+        <select id="sex" class="form-select">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Height (cm)</label>
+        <input type="number" id="height" class="form-input" placeholder="170" min="100" max="250">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Weight (lbs)</label>
+        <input type="number" id="weight" class="form-input" placeholder="180" min="50" max="600">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Activity Level</label>
+      <select id="activity" class="form-select">
+        <option value="1.2">Sedentary (desk job, no exercise)</option>
+        <option value="1.375">Light (1–3 workouts/week)</option>
+        <option value="1.55" selected>Moderate (3–5 workouts/week)</option>
+        <option value="1.725">Active (6–7 workouts/week)</option>
+        <option value="1.9">Very Active (athlete / physical job)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Goal Deficit</label>
+      <select id="deficit" class="form-select">
+        <option value="500">Moderate (500 cal/day — ~1 lb/week)</option>
+        <option value="750" selected>Balanced (750 cal/day — ~1.5 lb/week)</option>
+        <option value="1000">Aggressive (1000 cal/day — ~2 lb/week)</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calculate()">Calculate My Plan →</button>
+    <div class="warning-box">
+      <strong>⚠️ Sustainability note:</strong> Experts recommend 1–2 lbs/week as safe and sustainable. Deficits over 1,000 cal/day may cause muscle loss and metabolic slowdown.
+    </div>
+  </div>
+
+  <div class="calc-results">
+    <div class="results-title">Your personalized plan</div>
+    <div id="results-content">
+      <div class="placeholder-text">
+        <span class="placeholder-icon">🎯</span>
+        Fill in your details and click<br><em>Calculate My Plan</em> to see<br>your personalized calorie roadmap.
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- STRATEGIES SECTION -->
+
+<section id="strategies" class="strategies-section">
+  <div class="strategies-inner fade-in">
+    <div class="section-label">Step 02 — Your Strategy</div>
+    <h2 class="section-title">Six pillars of<br>lasting fat loss</h2>
+    <p class="section-sub">Science-backed habits that stack to accelerate results and prevent rebound weight gain.</p>
+
+```
+<div class="strategy-grid">
+  <div class="strategy-card">
+    <div class="strategy-icon">🔥</div>
+    <h3>Calorie Deficit</h3>
+    <p>Maintain 750–1,000 cal/day deficit. Combine reduced intake with increased output for the most sustainable approach.</p>
+  </div>
+  <div class="strategy-card">
+    <div class="strategy-icon">🥩</div>
+    <h3>High Protein & Fiber</h3>
+    <p>Prioritize protein to preserve muscle mass and promote satiety. Load up on colorful, fiber-rich vegetables to stay full longer.</p>
+  </div>
+  <div class="strategy-card">
+    <div class="strategy-icon">🏋️</div>
+    <h3>Strength Training</h3>
+    <p>3 sessions/week. Builds metabolic-boosting muscle mass so your body burns more calories at rest — even on off days.</p>
+  </div>
+  <div class="strategy-card">
+    <div class="strategy-icon">🚴</div>
+    <h3>Cardio 4–5x/Week</h3>
+    <p>30–45 min of brisk walking, cycling, or HIIT. Accelerates the calorie deficit without compromising muscle recovery.</p>
+  </div>
+  <div class="strategy-card">
+    <div class="strategy-icon">💧</div>
+    <h3>Stay Hydrated</h3>
+    <p>Drinking water before meals suppresses false hunger and boosts metabolism. Aim for at least 8 glasses daily.</p>
+  </div>
+  <div class="strategy-card">
+    <div class="strategy-icon">😴</div>
+    <h3>Optimize Sleep</h3>
+    <p>Sleep 7–9 hours/night. Sleep deprivation elevates ghrelin (hunger hormone) and cortisol, derailing fat loss efforts.</p>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- TRACKER SECTION -->
+
+<section id="tracker" class="tracker-section fade-in">
+  <div class="section-label">Step 03 — Track Progress</div>
+  <h2 class="section-title">Log your weight<br>& stay on course</h2>
+  <p class="section-sub">Consistent tracking is the #1 predictor of weight loss success. Log weekly for best results.</p>
+
+  <div class="tracker-grid">
+    <div class="tracker-card">
+      <h3>Weekly Weigh-In</h3>
+      <div class="log-entry">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Date</label>
+          <input type="date" id="log-date" class="form-input" style="padding: 0.65rem 0.8rem;">
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Weight (lbs)</label>
+          <input type="number" id="log-weight" class="form-input" placeholder="180.5" style="padding: 0.65rem 0.8rem;" step="0.1">
+        </div>
+        <button class="log-btn" onclick="logWeight()">+ Log</button>
+      </div>
+
+```
+  <div class="log-list" id="log-list">
+    <div style="color: var(--muted); font-size: 0.85rem; text-align:center; padding: 2rem; line-height:1.7;">
+      No entries yet.<br>Log your starting weight to begin tracking.
+    </div>
+  </div>
+</div>
+
+<div class="progress-display">
+  <h3>Progress Overview</h3>
+  <div id="progress-content">
+    <div class="empty-state">
+      Log at least two weight entries to see your progress charts and insights here.
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Lean<span>Path</span></div>
+  <p>This tool provides general wellness information only and is not medical advice.<br>Consult a healthcare professional before starting any weight loss program.</p>
+</footer>
+
+<script>
+  // ---- CALCULATOR ----
+  function calculate() {
+    const age = parseInt(document.getElementById('age').value);
+    const sex = document.getElementById('sex').value;
+    const height = parseFloat(document.getElementById('height').value);
+    const weightLbs = parseFloat(document.getElementById('weight').value);
+    const activity = parseFloat(document.getElementById('activity').value);
+    const deficit = parseInt(document.getElementById('deficit').value);
+
+    if (!age || !height || !weightLbs || isNaN(age) || isNaN(height) || isNaN(weightLbs)) {
+      alert('Please fill in all fields to calculate your plan.');
+      return;
+    }
+
+    const weightKg = weightLbs * 0.453592;
+    let bmr;
+    if (sex === 'male') {
+      bmr = 10 * weightKg + 6.25 * height - 5 * age + 5;
+    } else {
+      bmr = 10 * weightKg + 6.25 * height - 5 * age - 161;
+    }
+
+    const tdee = Math.round(bmr * activity);
+    const targetCalories = Math.round(tdee - deficit);
+    const safeTarget = Math.max(targetCalories, sex === 'male' ? 1500 : 1200);
+    const effectiveDeficit = tdee - safeTarget;
+    const lbsPerWeek = (effectiveDeficit * 7 / 3500).toFixed(1);
+    const weeksTo20 = Math.ceil(20 / parseFloat(lbsPerWeek));
+    const targetWeight = Math.round(weightLbs - 20);
+    const progressPct = Math.min(100, Math.round((effectiveDeficit / 1000) * 100));
+
+    document.getElementById('results-content').innerHTML = `
+      <div class="result-card result-highlight">
+        <div class="result-label">Daily Calorie Target</div>
+        <div class="result-value">${safeTarget.toLocaleString()}<span>kcal/day</span></div>
+        <div class="result-note">Your TDEE: ${tdee.toLocaleString()} kcal — Deficit: ${effectiveDeficit} kcal</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Estimated Weekly Loss</div>
+        <div class="result-value">${lbsPerWeek}<span>lbs / week</span></div>
+        <div class="timeline-bar"><div class="timeline-fill" id="speed-bar"></div></div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Time to Reach 20 lb Goal</div>
+        <div class="result-value">${weeksTo20}<span>weeks</span></div>
+        <div class="result-note">Target weight: ${targetWeight} lbs</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Protein Goal</div>
+        <div class="result-value">${Math.round(weightLbs * 0.7)}<span>g / day</span></div>
+        <div class="result-note">0.7g per lb of bodyweight to preserve muscle</div>
+      </div>
+    `;
+
+    setTimeout(() => {
+      const bar = document.getElementById('speed-bar');
+      if (bar) bar.style.width = Math.min(100, parseFloat(lbsPerWeek) / 2 * 100) + '%';
+    }, 100);
+  }
+
+  // ---- WEIGHT TRACKER ----
+  let weightLog = JSON.parse(localStorage.getItem('leanpath_log') || '[]');
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('log-date').value = today;
+
+  function logWeight() {
+    const date = document.getElementById('log-date').value;
+    const weight = parseFloat(document.getElementById('log-weight').value);
+    if (!date || isNaN(weight) || weight <= 0) {
+      alert('Please enter a valid date and weight.');
+      return;
+    }
+    const existing = weightLog.findIndex(e => e.date === date);
+    if (existing !== -1) {
+      if (!confirm('An entry for this date already exists. Replace it?')) return;
+      weightLog.splice(existing, 1);
+    }
+    weightLog.push({ date, weight });
+    weightLog.sort((a, b) => a.date.localeCompare(b.date));
+    localStorage.setItem('leanpath_log', JSON.stringify(weightLog));
+    document.getElementById('log-weight').value = '';
+    renderLog();
+    renderProgress();
+  }
+
+  function renderLog() {
+    const list = document.getElementById('log-list');
+    if (weightLog.length === 0) {
+      list.innerHTML = `<div style="color: var(--muted); font-size: 0.85rem; text-align:center; padding: 2rem; line-height:1.7;">No entries yet.<br>Log your starting weight to begin tracking.</div>`;
+      return;
+    }
+    list.innerHTML = [...weightLog].reverse().map((entry, i, arr) => {
+      const prev = arr[i + 1];
+      let changeHTML = '';
+      if (prev) {
+        const diff = entry.weight - prev.weight;
+        const sign = diff < 0 ? '▼' : diff > 0 ? '▲' : '–';
+        const cls = diff < 0 ? 'negative' : diff > 0 ? 'positive' : 'neutral';
+        changeHTML = `<span class="log-change ${cls}">${sign} ${Math.abs(diff).toFixed(1)}</span>`;
+      }
+      const dateObj = new Date(entry.date + 'T12:00:00');
+      const label = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return `
+        <div class="log-item">
+          <span class="log-date">${label}</span>
+          <span class="log-weight-val">${entry.weight} lbs</span>
+          ${changeHTML || '<span></span>'}
+        </div>`;
+    }).join('');
+  }
+
+  function renderProgress() {
+    const pc = document.getElementById('progress-content');
+    if (weightLog.length < 2) {
+      pc.innerHTML = `<div class="empty-state">Log at least two weight entries to see your progress charts and insights here.</div>`;
+      return;
+    }
+    const start = weightLog[0].weight;
+    const current = weightLog[weightLog.length - 1].weight;
+    const lost = (start - current).toFixed(1);
+    const pct = Math.min(100, Math.max(0, ((start - current) / 20 * 100)));
+    const weeks = weightLog.length - 1;
+    const rate = weeks > 0 ? (Math.abs(parseFloat(lost)) / weeks).toFixed(1) : 0;
+    const lostNum = parseFloat(lost);
+
+    pc.innerHTML = `
+      <div class="big-number">${Math.abs(lostNum).toFixed(1)}</div>
+      <div class="big-label">lbs ${lostNum >= 0 ? 'lost' : 'gained'} since start</div>
+      <div class="progress-bars">
+        <div class="prog-row">
+          <span>Goal progress (20 lbs)</span>
+          <span>${pct.toFixed(0)}%</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:0%" id="goal-bar"></div></div>
+        <div class="prog-row">
+          <span>Starting weight</span>
+          <span>${start} lbs</span>
+        </div>
+        <div class="prog-row">
+          <span>Current weight</span>
+          <span>${current} lbs</span>
+        </div>
+        <div class="prog-row" style="margin-top:0.8rem; padding-top:0.8rem; border-top:1px solid rgba(255,255,255,0.1)">
+          <span>Avg weekly loss</span>
+          <span>${rate} lbs/wk</span>
+        </div>
+      </div>
+    `;
+    setTimeout(() => {
+      const bar = document.getElementById('goal-bar');
+      if (bar) bar.style.width = pct + '%';
+    }, 100);
+  }
+
+  renderLog();
+  renderProgress();
+
+  // ---- SCROLL ANIMATIONS ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
